@@ -4,6 +4,8 @@ Luxury marketing & booking site for **Bloom Spa** — Kibagabaga, Kigali, Rwanda
 
 Built with Next.js 15 (App Router), Tailwind CSS v4, Framer Motion, and EmailJS.
 
+<img width="1904" height="958" alt="image" src="https://github.com/user-attachments/assets/8f53a00e-42a1-4d17-8800-6335903a9515" />
+
 ## Getting started
 
 ```bash
