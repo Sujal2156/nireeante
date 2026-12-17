@@ -24,8 +24,8 @@ export function LocationCta() {
           <SectionHeading
             invert
             eyebrow="Pay us a visit"
-            title={<>Your sanctuary is <span className="font-script text-blush">three minutes</span> from Kibagabaga.</>}
-            subtitle="Walk in, breathe out. We’ll have warm tea ready."
+            title={<>Your sanctuary is <span className="font-script text-blush">easy to find</span> at Astron Chowk.</>}
+            subtitle="Step in by appointment, breathe out. We'll have warm tea ready for your arrival."
           />
 
           <div className="mt-12 grid gap-6 sm:grid-cols-3 max-w-3xl mx-auto">

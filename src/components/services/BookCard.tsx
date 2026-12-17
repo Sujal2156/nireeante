@@ -36,7 +36,7 @@ export function BookCard({ service }: { service: Service }) {
       <div className="flex items-baseline justify-between border-b border-cream/10 py-4">
         <span className="text-cream/70 text-sm">Price</span>
         <span className="font-display text-2xl text-blush">
-          {formatPriceWithCurrency(service.priceRwf)}
+          {formatPriceWithCurrency(service.priceInr)}
         </span>
       </div>
 
@@ -49,7 +49,9 @@ export function BookCard({ service }: { service: Service }) {
         Continue to booking <ArrowRight size={16} />
       </Button>
       <p className="mt-4 text-xs text-cream/60 text-center">
-        Booking is free — we&apos;ll confirm by email or WhatsApp.
+        Booking is free — we&apos;ll confirm by WhatsApp.
+        <br />
+        <strong>Appointment required before visiting.</strong>
       </p>
     </motion.aside>
   );

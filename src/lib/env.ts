@@ -23,32 +23,35 @@ function readNumber(key: string, fallback: number): number {
   return Number.isFinite(n) ? n : fallback;
 }
 
+const siteUrl = read("NEXT_PUBLIC_SITE_URL", "") || read("CF_PAGES_URL", "") || "http://localhost:3000";
+
 export const env = {
-  siteUrl: read("NEXT_PUBLIC_SITE_URL", "http://localhost:3000"),
+  siteUrl,
+  hasPublicSiteUrl: !siteUrl.includes("localhost"),
   business: {
-    name: read("NEXT_PUBLIC_BUSINESS_NAME", "Bloom Spa"),
+    name: read("NEXT_PUBLIC_BUSINESS_NAME", "Lux Spa & Wellness"),
     address: read(
       "NEXT_PUBLIC_BUSINESS_ADDRESS",
-      "ST KG 326, Gate 80, Kibagabaga, Kigali, Rwanda",
+      "4 Plus Complex, Shop No. 107, Opp. Poojara Telecom, Sardar Nagar Main Road, Astron Chowk, Rajkot, Gujarat, India"
     ),
-    lat: readNumber("NEXT_PUBLIC_BUSINESS_LAT", -1.9325),
-    lng: readNumber("NEXT_PUBLIC_BUSINESS_LNG", 30.1158),
-    phone: read("NEXT_PUBLIC_BUSINESS_PHONE", "+250788000000"),
-    email: read("NEXT_PUBLIC_BUSINESS_EMAIL", "hello@bloomspa.rw"),
-    whatsapp: read("NEXT_PUBLIC_BUSINESS_WHATSAPP", "250788000000"),
+    lat: readNumber("NEXT_PUBLIC_BUSINESS_LAT", 22.2916),
+    lng: readNumber("NEXT_PUBLIC_BUSINESS_LNG", 70.7932),
+    phone: read("NEXT_PUBLIC_BUSINESS_PHONE", "+918347125596"),
+    email: read("NEXT_PUBLIC_BUSINESS_EMAIL", "hello@luxspawellness.in"),
+    whatsapp: read("NEXT_PUBLIC_BUSINESS_WHATSAPP", "918347125596"),
     instagram: read(
       "NEXT_PUBLIC_INSTAGRAM_URL",
-      "https://www.instagram.com/bloomspa924/",
+      ""
     ),
   },
   hours: {
-    weekday: read("NEXT_PUBLIC_HOURS_WEEKDAY", "09:00-20:00"),
-    saturday: read("NEXT_PUBLIC_HOURS_SATURDAY", "09:00-20:00"),
-    sunday: read("NEXT_PUBLIC_HOURS_SUNDAY", "10:00-18:00"),
+    weekday: read("NEXT_PUBLIC_HOURS_WEEKDAY", "11:30-20:30"),
+    saturday: read("NEXT_PUBLIC_HOURS_SATURDAY", "11:30-20:30"),
+    sunday: read("NEXT_PUBLIC_HOURS_SUNDAY", "11:30-20:30"),
   },
-  currency: read("NEXT_PUBLIC_CURRENCY", "RWF"),
+  currency: read("NEXT_PUBLIC_CURRENCY", "INR"),
   notify: {
-    emailEnabled: readBool("NEXT_PUBLIC_NOTIFY_EMAIL_ENABLED", true),
+    emailEnabled: readBool("NEXT_PUBLIC_NOTIFY_EMAIL_ENABLED", false),
     whatsappEnabled: readBool("NEXT_PUBLIC_NOTIFY_WHATSAPP_ENABLED", true),
   },
   emailjs: {

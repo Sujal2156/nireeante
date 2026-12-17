@@ -36,7 +36,7 @@ export function ServiceCard({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/60 via-transparent to-transparent" />
           <div className="absolute top-4 right-4 rounded-full bg-cream/95 backdrop-blur px-3 py-1.5 text-xs font-semibold text-forest-dark shadow-md">
-            {formatPriceWithCurrency(service.priceRwf)}
+            {formatPriceWithCurrency(service.priceInr)}
           </div>
         </div>
 

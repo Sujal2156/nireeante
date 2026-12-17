@@ -34,7 +34,7 @@ export function ServicePreview({ service }: { service: Service | undefined }) {
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-blush text-forest-dark px-3 py-1 text-xs font-semibold">
                   <Tag size={12} />
-                  {formatPriceWithCurrency(service.priceRwf)}
+                  {formatPriceWithCurrency(service.priceInr)}
                 </span>
               </div>
             </div>

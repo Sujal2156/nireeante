@@ -8,31 +8,31 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const TESTIMONIALS = [
   {
-    name: "Aline U.",
-    role: "Returning guest, Kigali",
+    name: "Priya M.",
+    role: "Software Engineer, Rajkot",
     quote:
-      "The four-hands massage was unlike anything I'd experienced before. I left feeling like a softer version of myself.",
+      "The deep tissue massage was exactly what my back needed after months of desk work. The therapist knew precisely where the tension was and worked through it methodically. I walked out feeling two inches taller.",
     rating: 5,
   },
   {
-    name: "Eric N.",
-    role: "Marathoner",
+    name: "Rohit S.",
+    role: "Marathon Runner",
     quote:
-      "Their sports massage is a non-negotiable in my training cycle now. The therapists actually know what they're doing.",
+      "Russian massage is now a fixed part of my recovery routine. The percussive techniques and vibration work wonders on tight calves and quads. The therapists actually understand athletic bodies.",
     rating: 5,
   },
   {
-    name: "Sandra K.",
-    role: "Bride-to-be",
+    name: "Anjali D.",
+    role: "Homemaker",
     quote:
-      "Booked the couples package the week before our wedding. Calm, beautiful, and the hydra facial gave me my best skin in years.",
+      "Booked the Aroma Oil Massage for my birthday — lavender blend, warm towels, the works. It was the most relaxed I've felt in years. The cream-scrub-gel therapy is next on my list.",
     rating: 5,
   },
   {
-    name: "Patrick R.",
-    role: "Visiting from Nairobi",
+    name: "Karan P.",
+    role: "Business Owner, Visiting from Ahmedabad",
     quote:
-      "Stumbled in on a Saturday for a quick back massage and stayed for 90 minutes of hot stones. Worth the trip back to Kigali.",
+      "Stopped in for the massage gun therapy between meetings. 45 minutes and my shoulders felt brand new. Professional, efficient, and the North-East therapists are incredibly skilled. Will return on my next trip.",
     rating: 5,
   },
 ];

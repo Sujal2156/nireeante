@@ -50,7 +50,7 @@ export function Header() {
         )}
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 flex items-center justify-between">
-          <Link href="/" aria-label="Bloom Spa — Home" className="z-10">
+          <Link href="/" aria-label="Lux Spa & Wellness — Home" className="z-10">
             <LogoWordmark tone="blush" />
           </Link>
 

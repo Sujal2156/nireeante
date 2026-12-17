@@ -4,10 +4,10 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 
 const STATS = [
-  { value: 24, suffix: "+", label: "Signature treatments" },
-  { value: 8, suffix: "", label: "Master therapists" },
-  { value: 5000, suffix: "+", label: "Guests welcomed" },
-  { value: 4.9, suffix: "/5", label: "Average rating" },
+  { value: 6, suffix: "", label: "Signature Treatments" },
+  { value: 4, suffix: "", label: "Professional Therapists" },
+  { value: 500, suffix: "+", label: "Guests Welcomed" },
+  { value: 4.9, suffix: "/5", label: "Average Rating" },
 ];
 
 export function About() {
@@ -20,7 +20,7 @@ export function About() {
               <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
                 <Image
                   src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1400&q=80"
-                  alt="A serene treatment room at Bloom Spa"
+                  alt="A serene treatment room at Lux Spa & Wellness"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -40,21 +40,21 @@ export function About() {
 
           <ScrollReveal delay={0.1}>
             <p className="text-xs uppercase tracking-[0.3em] text-blush mb-5">
-              About Bloom Spa
+              About Lux Spa &amp; Wellness
             </p>
             <h2 className="font-display text-4xl sm:text-5xl font-medium leading-tight text-balance">
-              A quiet retreat in the heart of <span className="font-script text-blush">Kibagabaga</span>.
+              A quiet retreat in the heart of <span className="font-script text-blush">Astron Chowk</span>.
             </h2>
             <p className="mt-6 text-cream/80 leading-relaxed text-pretty">
-              Bloom was born from a simple belief — that good wellness should feel
-              effortless, and that every Rwandan deserves a beautiful place to slow
+              Lux Spa &amp; Wellness was born from a simple belief — that good wellness should feel
+              effortless, and that everyone in Rajkot deserves a beautiful place to slow
               down. From the first deep breath at our door to the last sip of warm
               tea before you leave, every detail is shaped to help you unwind.
             </p>
             <p className="mt-4 text-cream/80 leading-relaxed text-pretty">
-              Our therapists are certified in international techniques — Swedish,
-              deep tissue, lymphatic drainage, hydrafacials — and trained to read
-              your body, not just your booking form.
+              Our Professional North-East therapists are trained in international
+              techniques — Swedish, deep tissue, Russian, percussive therapy — and
+              trained to read your body, not just your booking form.
             </p>
 
             <div className="mt-12 grid grid-cols-2 gap-8">

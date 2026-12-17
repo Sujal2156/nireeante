@@ -7,24 +7,24 @@ import { Button } from "@/components/ui/Button";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "About Bloom Spa",
+  title: "About Lux Spa & Wellness",
   description:
-    "Meet Bloom Spa — a modern wellness sanctuary in Kibagabaga, Kigali, blending Rwandan warmth with internationally trained therapists.",
+    "Meet Lux Spa & Wellness — a luxury wellness sanctuary in Astron Chowk, Rajkot, Gujarat, offering professional North-East therapists and signature treatments. Appointment required.",
   alternates: { canonical: "/about" },
 };
 
 const VALUES = [
   {
-    title: "Quietly excellent",
+    title: "Professional North-East Therapists",
     body: "Internationally trained therapists, evidence-led techniques, and a no-rush approach to every treatment.",
   },
   {
-    title: "Made in Rwanda",
-    body: "Locally sourced oils, scrubs, and teas — paired with global wellness rituals from Thailand, Sweden, and beyond.",
+    title: "Hygiene Without Compromise",
+    body: "Single-use linens, sanitised tools every time, and a private suite for treatments that ask for it.",
   },
   {
-    title: "Care without compromise",
-    body: "Single-use linens, sanitised tools every time, and a private suite for treatments that ask for it.",
+    title: "Care That Listens",
+    body: "We read your body, not just your booking form. Every session is tailored to your needs and comfort.",
   },
 ];
 
@@ -60,7 +60,7 @@ export default function AboutPage() {
               <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-xl">
                 <Image
                   src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1400&q=80"
-                  alt="Founder portrait"
+                  alt="Natural botanical spa creams and body scrub essentials at Lux Spa & Wellness"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -69,19 +69,19 @@ export default function AboutPage() {
             </ScrollReveal>
             <ScrollReveal delay={0.1}>
               <h2 className="font-display text-4xl sm:text-5xl text-forest-dark text-balance">
-                Born in Kigali. Built for everyone who needs to breathe.
+                Born in Rajkot. Built for everyone who needs to breathe.
               </h2>
               <p className="mt-6 text-ink-muted leading-relaxed text-pretty">
-                Bloom Spa opened in Kibagabaga because we wanted somewhere our
+                Lux Spa &amp; Wellness opened at Astron Chowk because we wanted somewhere our
                 own friends, neighbours, and family could afford to come back to —
                 not just a place for tourists or hotel guests. A space where the
                 tea is warm, the linens are crisp, the music is right, and the
                 therapists actually listen.
               </p>
               <p className="mt-4 text-ink-muted leading-relaxed text-pretty">
-                Every member of our team trained in international techniques and
-                continues monthly skills refreshers. We blend Rwandan hospitality
-                with treatments you&apos;d find in Paris, Bangkok, or Cape Town —
+                Every member of our Professional North-East team is trained in international techniques and
+                continues monthly skills refreshers. We blend Gujarati hospitality
+                with treatments you&apos;d find in Bangkok, Sweden, or Moscow —
                 without ever forgetting where we are.
               </p>
               <div className="mt-8">

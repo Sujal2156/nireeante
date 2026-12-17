@@ -66,7 +66,7 @@ export function BookingHero() {
           segments={[
             { text: "Book" },
             { text: "your" },
-            { text: "Bloom", className: "font-script text-blush" },
+            { text: "Lux", className: "font-script text-blush" },
             { text: "ritual." },
           ]}
           className="mt-3 font-display text-5xl sm:text-6xl font-medium text-balance"
@@ -78,8 +78,8 @@ export function BookingHero() {
           transition={{ duration: 0.7, delay: 1.55, ease: EASE }}
           className="mt-5 max-w-xl mx-auto text-cream/80 text-pretty"
         >
-          Pick a treatment and a time — we&apos;ll confirm by email or WhatsApp
-          within the hour during opening times.
+          Pick a treatment and a time — we&apos;ll confirm by WhatsApp
+          within the hour during opening times. <strong>Appointment required before visiting.</strong>
         </motion.p>
       </Container>
     </section>

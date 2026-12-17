@@ -40,12 +40,14 @@ export function TimeGrid({
 }) {
   const slots = useMemo(() => {
     if (!date) return [];
-    const d = new Date(date);
-    const day = d.getDay(); // 0 = Sun
+    // Parse date as local date (IST) to avoid timezone shift
+    const [year, month, day] = date.split("-").map(Number);
+    const d = new Date(year, month - 1, day);
+    const dayOfWeek = d.getDay(); // 0 = Sun
     const range =
-      day === 0
+      dayOfWeek === 0
         ? env.hours.sunday
-        : day === 6
+        : dayOfWeek === 6
           ? env.hours.saturday
           : env.hours.weekday;
     return generateSlots(range);

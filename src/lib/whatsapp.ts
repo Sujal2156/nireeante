@@ -12,7 +12,7 @@ export function buildWhatsAppUrl(
     "",
     `• Service: ${service.name}`,
     `• Duration: ${formatDuration(service.durationMin)}`,
-    `• Price: ${formatPriceWithCurrency(service.priceRwf)}`,
+    `• Price: ${formatPriceWithCurrency(service.priceInr)}`,
     `• Date: ${data.date}`,
     `• Time: ${data.time}`,
     "",

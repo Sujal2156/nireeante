@@ -13,7 +13,7 @@ export function Hero() {
         <div className="ken-burns absolute inset-0">
           <Image
             src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=2000&q=80"
-            alt="Calm candle-lit massage room at Bloom Spa"
+            alt="Calm candle-lit massage room at Lux Spa & Wellness"
             fill
             priority
             sizes="100vw"
@@ -40,7 +40,7 @@ export function Hero() {
           className="flex items-center gap-3 text-xs uppercase tracking-[0.4em] text-blush"
         >
           <Sparkles size={14} />
-          Luxury Wellness · Kibagabaga, Kigali
+          Luxury · Comfort · Rejuvenation · Astron Chowk, Rajkot
         </motion.p>
 
         <motion.h1
@@ -49,7 +49,7 @@ export function Hero() {
           transition={{ delay: 1.55, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="mt-6 max-w-4xl font-display text-5xl sm:text-7xl lg:text-8xl font-medium leading-[1.02] text-balance"
         >
-          Where stillness <span className="font-script text-blush block sm:inline">blooms</span> into ritual.
+          Where stillness <span className="font-script text-blush block sm:inline">unfolds</span> into ritual.
         </motion.h1>
 
         <motion.p
@@ -58,8 +58,8 @@ export function Hero() {
           transition={{ delay: 1.75, duration: 0.7 }}
           className="mt-7 max-w-xl text-base sm:text-lg text-cream/85 leading-relaxed text-pretty"
         >
-          Signature massages, advanced facials, and bespoke body care —
-          performed by master therapists in a quiet, beautifully crafted retreat.
+          Professional North-East therapists · Appointment required ·
+          Signature massages, therapies &amp; body rituals in a quiet, beautifully crafted retreat.
         </motion.p>
 
         <motion.div

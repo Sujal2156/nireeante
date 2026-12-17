@@ -10,27 +10,31 @@ export function LogoMark({
   const fill = tone === "blush" ? "#E8C9C3" : "#2E3D33";
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 120 50"
       aria-hidden="true"
-      className={cn("h-9 w-9", className)}
+      className={cn("h-9 w-auto", className)}
     >
-      {/* Three lotus petals */}
-      <path
-        d="M32 8 C25 18, 25 28, 32 36 C39 28, 39 18, 32 8 Z"
+      {/* 5 sunburst rays fanning above the X of LUX */}
+      <g fill={fill} opacity="0.95">
+        <path d="M73 18 L77 2 L81 18 Z" />
+        <path d="M77 16 L81 0 L85 16 Z" />
+        <path d="M81 15 L85 -1 L89 15 Z" />
+        <path d="M85 16 L89 0 L93 16 Z" />
+        <path d="M89 18 L93 2 L97 18 Z" />
+      </g>
+      {/* LUX wordmark - bold serif */}
+      <text
+        x="0"
+        y="40"
+        fontFamily="Georgia, 'Cormorant Garamond', serif"
+        fontSize="38"
+        fontWeight="700"
+        letterSpacing="0.02em"
         fill={fill}
         opacity="0.95"
-      />
-      <path
-        d="M14 22 C18 32, 25 38, 32 38 C30 30, 24 22, 14 22 Z"
-        fill={fill}
-        opacity="0.78"
-      />
-      <path
-        d="M50 22 C46 32, 39 38, 32 38 C34 30, 40 22, 50 22 Z"
-        fill={fill}
-        opacity="0.78"
-      />
-      <ellipse cx="32" cy="40" rx="14" ry="2.5" fill={fill} opacity="0.5" />
+      >
+        LUX
+      </text>
     </svg>
   );
 }
@@ -43,24 +47,16 @@ export function LogoWordmark({
   tone?: "blush" | "forest";
 }) {
   return (
-    <div className={cn("flex items-center gap-3", className)}>
+    <div className={cn("flex flex-col items-start gap-0.5", className)}>
       <LogoMark tone={tone} />
       <div className="leading-none">
         <div
           className={cn(
-            "font-display text-2xl font-semibold tracking-[0.2em]",
+            "font-display text-xl sm:text-2xl font-semibold tracking-[0.08em]",
             tone === "blush" ? "text-cream" : "text-forest-dark",
           )}
         >
-          BLOOM
-        </div>
-        <div
-          className={cn(
-            "font-script text-base -mt-1",
-            tone === "blush" ? "text-blush" : "text-gold-dark",
-          )}
-        >
-          spa
+          Lux Spa &amp; Wellness
         </div>
       </div>
     </div>

@@ -5,6 +5,8 @@ import { env } from "@/lib/env";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const instagramUrl = env.business.instagram || "#";
+  const showInstagram = Boolean(env.business.instagram);
 
   return (
     <footer className="bg-forest-dark text-cream/80">
@@ -13,19 +15,22 @@ export function Footer() {
         <div className="md:col-span-2">
           <LogoWordmark tone="blush" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-cream/70">
-            A modern wellness sanctuary in the heart of Kibagabaga, Kigali —
-            where ancient rituals meet contemporary care.
+            A luxury wellness sanctuary in the heart of Astron Chowk, Rajkot —
+            where professional North-East therapists deliver personalised care
+            in a calm, beautifully crafted retreat.
           </p>
           <div className="mt-6 flex items-center gap-4">
-            <Link
-              href={env.business.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-cream/20 p-2.5 hover:border-blush hover:text-blush transition"
-              aria-label="Instagram"
-            >
-              <Instagram size={18} />
-            </Link>
+            {showInstagram && (
+              <Link
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-cream/20 p-2.5 hover:border-blush hover:text-blush transition"
+                aria-label="Instagram"
+              >
+                <Instagram size={18} />
+              </Link>
+            )}
             <Link
               href={`tel:${env.business.phone}`}
               className="rounded-full border border-cream/20 p-2.5 hover:border-blush hover:text-blush transition"
@@ -48,10 +53,11 @@ export function Footer() {
             Explore
           </h3>
           <ul className="space-y-3 text-sm">
-            <li><Link href="/services" className="hover:text-blush transition">Services & Pricing</Link></li>
+            <li><Link href="/services" className="hover:text-blush transition">Services &amp; Pricing</Link></li>
             <li><Link href="/book" className="hover:text-blush transition">Book an Appointment</Link></li>
-            <li><Link href="/about" className="hover:text-blush transition">About Bloom</Link></li>
+            <li><Link href="/about" className="hover:text-blush transition">About Lux Spa</Link></li>
             <li><Link href="/contact" className="hover:text-blush transition">Visit Us</Link></li>
+            <li><Link href="/privacy" className="hover:text-blush transition">Privacy Policy</Link></li>
           </ul>
         </div>
 
@@ -80,7 +86,7 @@ export function Footer() {
       <div className="border-t border-cream/10">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/50">
           <p>© {year} {env.business.name}. All rights reserved.</p>
-          <p className="font-script text-base text-blush/80">Bloom · Breathe · Be</p>
+          <p className="font-script text-base text-blush/80">Luxury · Comfort · Rejuvenation</p>
         </div>
       </div>
     </footer>

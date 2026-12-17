@@ -23,7 +23,7 @@ const PHOTOS = [
   },
   {
     src: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=80",
-    alt: "Coffee scrub texture",
+    alt: "Body scrub texture detail",
     span: "row-span-2",
   },
   {
@@ -43,13 +43,13 @@ export function Gallery() {
     <section className="bg-cream-warm py-24 sm:py-32">
       <Container size="wide">
         <SectionHeading
-          eyebrow="Inside Bloom"
+          eyebrow="Inside Lux Spa"
           title={
             <>
               A space designed to <span className="font-script text-gold-dark">slow you down</span>.
             </>
           }
-          subtitle="Quiet rooms, soft light, and details considered down to the last petal."
+          subtitle="Quiet rooms, soft light, and details considered down to the last ray of light."
         />
 
         <div className="mt-14 grid grid-cols-2 md:grid-cols-4 grid-rows-[200px_200px_200px] sm:grid-rows-[260px_260px_260px] gap-3 sm:gap-4">

@@ -1,4 +1,4 @@
-const PREFIX = "bloom:";
+const PREFIX = "lux-spa:";
 
 export function readStorage<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;

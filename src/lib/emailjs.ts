@@ -17,7 +17,7 @@ export async function sendBookingEmail(
   if (!isEmailJsConfigured()) {
     // Dev convenience: log instead of throwing so the form still succeeds end-to-end.
     console.warn(
-      "[Bloom] EmailJS not configured — skipping email send. Payload:",
+      "[Lux Spa] EmailJS not configured — skipping email send. Payload:",
       { service: service.name, ...data },
     );
     return;
@@ -28,7 +28,7 @@ export async function sendBookingEmail(
     business_email: env.business.email,
     service_name: service.name,
     service_duration: formatDuration(service.durationMin),
-    service_price: formatPriceWithCurrency(service.priceRwf),
+    service_price: formatPriceWithCurrency(service.priceInr),
     booking_date: data.date,
     booking_time: data.time,
     customer_name: data.name,

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { SERVICES, CATEGORY_LABEL, type ServiceCategory } from "@/data/services";
-import { formatDuration, formatPrice } from "@/lib/format";
+import { formatDuration, formatPriceWithCurrency } from "@/lib/format";
 import { env } from "@/lib/env";
 
-const ORDER: ServiceCategory[] = ["massage", "facial", "waxing", "scrub"];
+const ORDER: ServiceCategory[] = ["massage", "therapy"];
 
 export function PriceList() {
   return (
@@ -36,7 +36,7 @@ export function PriceList() {
                         {formatDuration(s.durationMin)}
                       </span>
                       <span className="font-semibold text-cream tabular-nums whitespace-nowrap">
-                        {formatPrice(s.priceRwf)}
+                        {formatPriceWithCurrency(s.priceInr)}
                       </span>
                     </Link>
                   </li>

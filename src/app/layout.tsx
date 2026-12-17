@@ -36,51 +36,58 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: {
-    default: `${env.business.name} — Luxury Spa in Kibagabaga, Kigali`,
+    default: `${env.business.name} — Luxury Spa & Wellness in Astron Chowk, Rajkot`,
     template: `%s · ${env.business.name}`,
   },
   description:
-    "Bloom Spa is a luxury wellness sanctuary in Kibagabaga, Kigali — offering signature massages, advanced facials, and waxing in a calm, modern setting.",
+    "Lux Spa & Wellness is a luxury wellness sanctuary in Astron Chowk, Rajkot — offering signature massages, therapies, and body treatments by professional North-East therapists. Appointment required.",
   keywords: [
-    "spa Kigali",
-    "spa Kibagabaga",
-    "massage Kigali",
-    "facial Kigali",
-    "Bloom Spa",
-    "Rwanda spa",
-    "wellness Kigali",
-    "waxing Kigali",
+    "spa Rajkot",
+    "spa Astron Chowk",
+    "massage Rajkot",
+    "deep tissue massage Rajkot",
+    "aroma oil massage Rajkot",
+    "dry massage Rajkot",
+    "russian massage Rajkot",
+    "massage gun therapy Rajkot",
+    "cream scrub gel therapy Rajkot",
+    "Lux Spa & Wellness",
+    "wellness Rajkot",
+    "spa Gujarat",
+    "professional therapists Rajkot",
   ],
-  alternates: { canonical: "/" },
+  alternates: env.hasPublicSiteUrl ? { canonical: "/" } : undefined,
   openGraph: {
     type: "website",
-    locale: "en_RW",
-    url: env.siteUrl,
+    locale: "en_IN",
+    url: env.hasPublicSiteUrl ? env.siteUrl : undefined,
     siteName: env.business.name,
-    title: `${env.business.name} — Luxury Spa in Kibagabaga, Kigali`,
+    title: `${env.business.name} — Luxury Spa & Wellness in Astron Chowk, Rajkot`,
     description:
-      "Signature massages, advanced facials, and waxing in Kibagabaga, Kigali.",
+      "Signature massages, therapies, and body treatments by professional North-East therapists in Astron Chowk, Rajkot. Appointment required.",
     images: [
       {
-        url: "/og-default.jpg",
+        url: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
         width: 1200,
         height: 630,
         alt: env.business.name,
+        type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${env.business.name} — Luxury Spa in Kibagabaga, Kigali`,
+    title: `${env.business.name} — Luxury Spa & Wellness in Astron Chowk, Rajkot`,
     description:
-      "Signature massages, advanced facials, and waxing in Kibagabaga, Kigali.",
-    images: ["/og-default.jpg"],
+      "Signature massages, therapies, and body treatments by professional North-East therapists in Astron Chowk, Rajkot. Appointment required.",
+    images: [
+      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+    ],
   },
   robots: { index: true, follow: true },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
     ],
   },
 };

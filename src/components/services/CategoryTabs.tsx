@@ -8,9 +8,7 @@ import { ServiceCard } from "./ServiceCard";
 const TABS: Array<ServiceCategory | "all"> = [
   "all",
   "massage",
-  "facial",
-  "waxing",
-  "scrub",
+  "therapy",
 ];
 
 const LABEL: Record<(typeof TABS)[number], string> = {

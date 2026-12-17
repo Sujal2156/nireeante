@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Services & Pricing",
   description:
-    "Explore the full Bloom Spa menu — Swedish, deep tissue, aromatherapy, hot stone and sports massage; advanced facials; body scrubs and waxing in Kigali.",
+    "Explore the full Lux Spa & Wellness menu — Dry Massage, Aroma Oil Massage, Russian Massage, Deep Tissue Massage, Massage Gun Therapy, and Cream·Scrub·Gel Therapy in Astron Chowk, Rajkot.",
   alternates: { canonical: "/services" },
 };
 
@@ -19,14 +19,14 @@ export default function ServicesPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-forest-dark to-forest" />
         <Container className="relative text-center">
           <p className="text-xs uppercase tracking-[0.35em] text-blush">
-            The Bloom Menu
+            The Lux Menu
           </p>
           <h1 className="mt-4 font-display text-5xl sm:text-7xl font-medium text-balance">
             Every treatment, every <span className="font-script text-blush">price</span>.
           </h1>
           <p className="mt-5 max-w-xl mx-auto text-cream/80 text-pretty">
-            From a 30-minute back massage to a 90-minute candle-lit hot-stone
-            ritual. Filter by category or browse the full list below.
+            From a 45-minute dry massage to a 60-minute cream-scrub-gel therapy ritual.
+            Filter by category or browse the full list below.
           </p>
         </Container>
       </section>

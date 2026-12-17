@@ -9,19 +9,24 @@ import { FaqJsonLd } from "@/components/seo/JsonLd";
 
 export const FAQS = [
   {
-    question: "Where is Bloom Spa located?",
+    question: "Where is Lux Spa & Wellness located?",
     answer:
-      "We are at ST KG 326, Gate 80, Kibagabaga, Kigali. Easy parking on-site, just a few minutes from Kibagabaga Hospital.",
+      "We are at 4 Plus Complex, Shop No. 107, Opp. Poojara Telecom, Sardar Nagar Main Road, Astron Chowk, Rajkot, Gujarat. Easy parking available nearby.",
   },
   {
     question: "Do I need an appointment, or can I walk in?",
     answer:
-      "We strongly recommend booking ahead — our therapists are usually fully scheduled, especially on weekends. Walk-ins are welcome when slots are open.",
+      "Appointment is required before visiting — please take an appointment before you come. Our therapists are usually fully scheduled, especially on weekends. We do not accept walk-ins without a prior booking.",
+  },
+  {
+    question: "What are your opening hours?",
+    answer:
+      "We are open daily from 11:30 AM to 8:30 PM (Monday through Sunday). Last appointment slot is at 7:30 PM to allow for a full treatment.",
   },
   {
     question: "What payment methods do you accept?",
     answer:
-      "We accept cash (RWF), mobile money (MTN MoMo, Airtel Money), and major debit/credit cards at the spa.",
+      "We accept cash (INR), UPI (Google Pay, PhonePe, Paytm), and major debit/credit cards at the spa.",
   },
   {
     question: "Should I arrive early for my appointment?",
@@ -31,12 +36,22 @@ export const FAQS = [
   {
     question: "Are your therapists certified?",
     answer:
-      "Every Bloom therapist is internationally trained and certified in massage, facial, and waxing techniques, and undergoes regular refresher training.",
+      "Every Lux Spa therapist is professionally trained and certified in massage and therapy techniques, including Swedish, deep tissue, Russian, and percussive therapy. Our North-East therapists undergo regular skills refreshers.",
   },
   {
     question: "Can I book a treatment as a gift?",
     answer:
       "Absolutely. Contact us via WhatsApp and we'll prepare a beautifully presented gift card for any treatment or value.",
+  },
+  {
+    question: "How do I reschedule or cancel my appointment?",
+    answer:
+      "Please message us on WhatsApp at +91 83471 25596 at least 2 hours before your scheduled time. We'll gladly move your booking to another slot — no fee, just let us know early so another guest can take the spot.",
+  },
+  {
+    question: "What should I wear for a dry massage?",
+    answer:
+      "For dry massage, we recommend comfortable, loose clothing or we provide a light towel/draping. The treatment is performed without oils, so you can return to your day feeling fresh.",
   },
 ];
 

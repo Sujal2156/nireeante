@@ -17,12 +17,15 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Visit & Contact",
   description:
-    "Find Bloom Spa at ST KG 326, Gate 80, Kibagabaga, Kigali. Call, WhatsApp, or drop us a line — we'd love to welcome you.",
+    "Find Lux Spa & Wellness at 4 Plus Complex, Shop No. 107, Opp. Poojara Telecom, Sardar Nagar Main Road, Astron Chowk, Rajkot, Gujarat. Call, WhatsApp, or drop us a line — we'd love to welcome you. Appointment required.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   const mapsQuery = encodeURIComponent(env.business.address);
+  const instagramUrl = env.business.instagram || "#";
+  const showInstagram = Boolean(env.business.instagram);
+
   return (
     <>
       <section className="relative pt-32 sm:pt-40 pb-12 bg-forest text-cream overflow-hidden">
@@ -32,7 +35,7 @@ export default function ContactPage() {
             Visit us
           </p>
           <h1 className="mt-3 font-display text-5xl sm:text-6xl font-medium text-balance">
-            Come <span className="font-script text-blush">bloom</span> with us.
+            Come <span className="font-script text-blush">rejuvenate</span> with us.
           </h1>
         </Container>
       </section>
@@ -94,23 +97,25 @@ export default function ContactPage() {
                   </a>
                 </ContactRow>
 
-                <ContactRow icon={<Instagram size={18} />} label="Instagram">
-                  <a
-                    href={env.business.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-sage transition"
-                  >
-                    @bloomspa924
-                  </a>
-                </ContactRow>
+                {showInstagram && (
+                  <ContactRow icon={<Instagram size={18} />} label="Instagram">
+                    <a
+                      href={instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-sage transition"
+                    >
+                      @luxspawellness
+                    </a>
+                  </ContactRow>
+                )}
               </div>
             </ScrollReveal>
 
             <ScrollReveal delay={0.1}>
               <div className="overflow-hidden rounded-3xl shadow-xl aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-full min-h-[400px]">
                 <iframe
-                  title="Bloom Spa location"
+                  title="Lux Spa & Wellness location"
                   src={`https://www.google.com/maps?q=${mapsQuery}&z=15&output=embed`}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

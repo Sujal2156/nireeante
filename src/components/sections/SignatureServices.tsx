@@ -18,7 +18,7 @@ export function SignatureServices() {
               The treatments our guests <span className="font-script text-gold-dark">return for</span>.
             </>
           }
-          subtitle="A short, curated list — chosen for the way they leave you feeling. Browse the full menu when you’re ready."
+          subtitle="A short, curated list — chosen for the way they leave you feeling. Browse the full menu when you're ready."
         />
 
         <div className="mt-16 grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3">

@@ -14,9 +14,11 @@ import {
   CalendarDays,
   Clock,
   User,
+  AlertCircle,
 } from "lucide-react";
 import { SERVICES, getServiceBySlug } from "@/data/services";
 import { bookingSchema, type BookingInput } from "@/lib/booking";
+import { z } from "zod";
 import { sendBookingEmail } from "@/lib/emailjs";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { env } from "@/lib/env";
@@ -29,9 +31,7 @@ import { formatPriceWithCurrency, formatDuration } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
 const DEFAULT_CHANNEL: BookingInput["channel"] = env.notify.whatsappEnabled
-  ? env.notify.emailEnabled
-    ? "both"
-    : "whatsapp"
+  ? "whatsapp"
   : "email";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -97,7 +97,7 @@ export function BookingForm() {
     [selectedSlug],
   );
 
-  const onSubmit = async (data: BookingInput) => {
+  const onSubmit = async (data: z.infer<typeof bookingSchema>) => {
     const service = getServiceBySlug(data.serviceSlug);
     if (!service) {
       toast.error("Please choose a valid service.");
@@ -155,7 +155,7 @@ export function BookingForm() {
           <span className="text-blush font-semibold">
             {watch("date")} at {watch("time")}
           </span>{" "}
-          has been sent. We&apos;ll confirm shortly.
+          has been sent. We&apos;ll confirm shortly via WhatsApp.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button
@@ -187,6 +187,29 @@ export function BookingForm() {
             Book another
           </Button>
         </div>
+        {/* WhatsApp fallback button in case popup was blocked */}
+        {selectedService && (
+          <div className="mt-6">
+            <a
+              href={buildWhatsAppUrl(selectedService, {
+                serviceSlug: watch("serviceSlug"),
+                date: watch("date"),
+                time: watch("time"),
+                name: watch("name"),
+                phone: watch("phone"),
+                email: watch("email"),
+                notes: watch("notes"),
+                channel: "whatsapp",
+              })}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-blush hover:underline"
+            >
+              <MessageCircle size={16} />
+              Open WhatsApp directly if popup was blocked
+            </a>
+          </div>
+        )}
       </motion.div>
     );
   }
@@ -245,15 +268,15 @@ export function BookingForm() {
               render={({ field }) => (
                 <select id="serviceSlug" {...field} className={inputBase}>
                   <option value="">— Select a service —</option>
-                  {["massage", "facial", "waxing", "scrub"].map((cat) => (
+                  {["massage", "therapy"].map((cat) => (
                     <optgroup
                       key={cat}
-                      label={cat[0].toUpperCase() + cat.slice(1) + "s"}
+                      label={cat.charAt(0).toUpperCase() + cat.slice(1)}
                     >
                       {SERVICES.filter((s) => s.category === cat).map((s) => (
                         <option key={s.slug} value={s.slug}>
                           {s.name} — {formatDuration(s.durationMin)} ·{" "}
-                          {formatPriceWithCurrency(s.priceRwf)}
+                          {formatPriceWithCurrency(s.priceInr)}
                         </option>
                       ))}
                     </optgroup>
@@ -271,7 +294,7 @@ export function BookingForm() {
           transition={itemTransition}
           className="space-y-5"
         >
-          <Step n={2} title="Pick a date & time" />
+          <Step n={2} title="Pick a date &amp; time" />
           <div className="grid gap-6 md:grid-cols-2">
             <div>
               <label className={labelBase}>
@@ -338,7 +361,7 @@ export function BookingForm() {
                 autoComplete="tel"
                 inputMode="tel"
                 className={inputBase}
-                placeholder="0788 123 456"
+                placeholder="8347125596"
                 {...register("phone")}
               />
               {errors.phone && <FieldError>{errors.phone.message}</FieldError>}
@@ -369,7 +392,7 @@ export function BookingForm() {
             </div>
           </div>
 
-          {/* Channel */}
+          {/* Channel — only WhatsApp if EmailJS not configured */}
           {(env.notify.emailEnabled || env.notify.whatsappEnabled) && (
             <div>
               <label className={labelBase}>How should we confirm?</label>
@@ -378,7 +401,7 @@ export function BookingForm() {
                 name="channel"
                 render={({ field }) => (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    {env.notify.emailEnabled && (
+                    {env.notify.emailEnabled && isEmailJsConfigured() && (
                       <ChannelOption
                         active={field.value === "email"}
                         onClick={() => field.onChange("email")}
@@ -394,7 +417,7 @@ export function BookingForm() {
                         label="WhatsApp only"
                       />
                     )}
-                    {env.notify.emailEnabled && env.notify.whatsappEnabled && (
+                    {env.notify.emailEnabled && isEmailJsConfigured() && env.notify.whatsappEnabled && (
                       <ChannelOption
                         active={field.value === "both"}
                         onClick={() => field.onChange("both")}
@@ -410,6 +433,12 @@ export function BookingForm() {
                   </div>
                 )}
               />
+              {!isEmailJsConfigured() && env.notify.emailEnabled && (
+                <p className="mt-2 text-xs text-amber-700 flex items-center gap-1.5">
+                  <AlertCircle size={12} />
+                  Email confirmation requires EmailJS setup — WhatsApp is enabled by default.
+                </p>
+              )}
             </div>
           )}
         </motion.fieldset>
@@ -429,7 +458,8 @@ export function BookingForm() {
             {isSubmitting ? "Sending…" : "Send booking request"}
           </Button>
           <p className="mt-3 text-xs text-ink-muted">
-            By submitting, you agree we may contact you via the chosen channel.
+            By submitting, you agree we may contact you via the chosen channel.{" "}
+            <strong>Please take an appointment before visiting.</strong>
           </p>
         </motion.div>
       </div>
@@ -488,5 +518,11 @@ function ChannelOption({
       {icon}
       {label}
     </button>
+  );
+}
+
+function isEmailJsConfigured(): boolean {
+  return Boolean(
+    env.emailjs.serviceId && env.emailjs.templateId && env.emailjs.publicKey,
   );
 }

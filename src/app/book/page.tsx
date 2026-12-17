@@ -7,7 +7,7 @@ import { BookingHero } from "@/components/booking/BookingHero";
 export const metadata: Metadata = {
   title: "Book Your Visit",
   description:
-    "Reserve a massage, facial, body scrub, or waxing appointment at Bloom Spa in Kibagabaga, Kigali. Free booking — confirmed by email or WhatsApp.",
+    "Reserve a massage, therapy, or body treatment at Lux Spa & Wellness in Astron Chowk, Rajkot. Free booking — confirmed by WhatsApp. Appointment required before visiting.",
   alternates: { canonical: "/book" },
 };
 

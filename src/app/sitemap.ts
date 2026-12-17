@@ -2,9 +2,11 @@ import type { MetadataRoute } from "next";
 import { SERVICES } from "@/data/services";
 import { env } from "@/lib/env";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticRoutes = ["", "/services", "/book", "/about", "/contact"];
+  const staticRoutes = ["", "/services", "/book", "/about", "/contact", "/privacy"];
 
   return [
     ...staticRoutes.map((path) => ({

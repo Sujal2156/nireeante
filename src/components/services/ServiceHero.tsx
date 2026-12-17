@@ -112,7 +112,7 @@ export function ServiceHero({ service }: { service: Service }) {
             {formatDuration(service.durationMin)}
           </Pill>
           <Pill icon={<Tag size={14} />}>
-            {formatPriceWithCurrency(service.priceRwf)}
+            {formatPriceWithCurrency(service.priceInr)}
           </Pill>
         </motion.div>
       </Container>

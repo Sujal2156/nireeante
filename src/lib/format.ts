@@ -1,14 +1,16 @@
-import { env } from "./env";
-
 export function formatPrice(amount: number): string {
-  return new Intl.NumberFormat("en-RW", {
+  return new Intl.NumberFormat("en-IN", {
     style: "decimal",
     maximumFractionDigits: 0,
   }).format(amount);
 }
 
 export function formatPriceWithCurrency(amount: number): string {
-  return `${formatPrice(amount)} ${env.currency}`;
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(amount);
 }
 
 export function formatDuration(minutes: number): string {
