@@ -25,6 +25,7 @@ export function Footer() {
                 href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                prefetch={false}
                 className="rounded-full border border-cream/20 p-2.5 hover:border-blush hover:text-blush transition"
                 aria-label="Instagram"
               >
@@ -53,11 +54,11 @@ export function Footer() {
             Explore
           </h3>
           <ul className="space-y-3 text-sm">
-            <li><Link href="/services" className="hover:text-blush transition">Services &amp; Pricing</Link></li>
-            <li><Link href="/book" className="hover:text-blush transition">Book an Appointment</Link></li>
-            <li><Link href="/about" className="hover:text-blush transition">About Lux Spa</Link></li>
-            <li><Link href="/contact" className="hover:text-blush transition">Visit Us</Link></li>
-            <li><Link href="/privacy" className="hover:text-blush transition">Privacy Policy</Link></li>
+            <li><Link href="/services" prefetch={false} className="hover:text-blush transition">Services &amp; Pricing</Link></li>
+            <li><Link href="/book" prefetch={false} className="hover:text-blush transition">Book an Appointment</Link></li>
+            <li><Link href="/about" prefetch={false} className="hover:text-blush transition">About Lux Spa</Link></li>
+            <li><Link href="/contact" prefetch={false} className="hover:text-blush transition">Visit Us</Link></li>
+            <li><Link href="/privacy" prefetch={false} className="hover:text-blush transition">Privacy Policy</Link></li>
           </ul>
         </div>
 

@@ -104,10 +104,14 @@ export function Testimonials() {
                   key={i}
                   onClick={() => setIndex(i)}
                   aria-label={`Go to testimonial ${i + 1}`}
-                  className={`h-1.5 rounded-full transition-all ${
-                    i === index ? "w-8 bg-forest" : "w-1.5 bg-forest/30"
-                  }`}
-                />
+                  className="min-h-[28px] min-w-[28px] px-1.5 flex items-center justify-center transition-all"
+                >
+                  <span
+                    className={`h-1.5 rounded-full transition-all ${
+                      i === index ? "w-8 bg-forest" : "w-1.5 bg-forest/30"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
             <button

@@ -50,7 +50,7 @@ export function Header() {
         )}
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 flex items-center justify-between">
-          <Link href="/" aria-label="Lux Spa & Wellness — Home" className="z-10">
+          <Link href="/" aria-label="LUX — Lux Spa & Wellness Home" className="z-10" prefetch={false}>
             <LogoWordmark tone="blush" />
           </Link>
 
@@ -63,6 +63,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={false}
                   className={cn(
                     "relative text-sm uppercase tracking-[0.18em] transition-colors",
                     "text-cream/85 hover:text-blush",
@@ -118,6 +119,7 @@ export function Header() {
                 >
                   <Link
                     href={item.href}
+                    prefetch={false}
                     className="font-display text-4xl text-cream hover:text-blush transition-colors"
                   >
                     {item.label}

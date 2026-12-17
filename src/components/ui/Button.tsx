@@ -57,7 +57,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps | LinkProps>(
     if ("href" in rest && rest.href) {
       const { href, target, rel } = rest;
       return (
-        <Link href={href} target={target} rel={rel} className={classes}>
+        <Link href={href} target={target} rel={rel} prefetch={false} className={classes}>
           {children}
         </Link>
       );

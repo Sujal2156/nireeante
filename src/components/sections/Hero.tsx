@@ -12,7 +12,7 @@ export function Hero() {
       <div className="absolute inset-0">
         <div className="ken-burns absolute inset-0">
           <Image
-            src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=2000&q=80"
+            src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=75"
             alt="Calm candle-lit massage room at Lux Spa & Wellness"
             fill
             priority
@@ -24,11 +24,11 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-r from-forest-dark/60 via-transparent to-transparent" />
       </div>
 
-      {/* Animated overlay wipe on mount */}
+      {/* Animated overlay wipe on mount - faster */}
       <motion.div
         initial={{ x: 0 }}
         animate={{ x: "120%" }}
-        transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
+        transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.1 }}
         className="absolute inset-0 bg-blush pointer-events-none"
       />
 
@@ -36,7 +36,7 @@ export function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4, duration: 0.6 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
           className="flex items-center gap-3 text-xs uppercase tracking-[0.4em] text-blush"
         >
           <Sparkles size={14} />
@@ -46,7 +46,7 @@ export function Hero() {
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.55, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 0.45, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mt-6 max-w-4xl font-display text-5xl sm:text-7xl lg:text-8xl font-medium leading-[1.02] text-balance"
         >
           Where stillness <span className="font-script text-blush block sm:inline">unfolds</span> into ritual.
@@ -55,7 +55,7 @@ export function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.75, duration: 0.7 }}
+          transition={{ delay: 0.65, duration: 0.5 }}
           className="mt-7 max-w-xl text-base sm:text-lg text-cream/85 leading-relaxed text-pretty"
         >
           Professional North-East therapists · Appointment required ·
@@ -65,7 +65,7 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.95, duration: 0.7 }}
+          transition={{ delay: 0.85, duration: 0.5 }}
           className="mt-10 flex flex-wrap items-center gap-4"
         >
           <Button href="/book" variant="secondary" size="lg">
