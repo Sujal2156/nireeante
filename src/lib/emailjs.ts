@@ -1,7 +1,7 @@
 import emailjs from "@emailjs/browser";
 import { env } from "./env";
 import { formatPriceWithCurrency, formatDuration } from "./format";
-import type { Service } from "@/data/services";
+import { resolveServiceOption, type Service } from "@/data/services";
 import type { BookingInput } from "./booking";
 
 export function isEmailJsConfigured(): boolean {
@@ -14,11 +14,12 @@ export async function sendBookingEmail(
   service: Service,
   data: BookingInput,
 ): Promise<void> {
+  const option = resolveServiceOption(service, data.durationMin);
   if (!isEmailJsConfigured()) {
     // Dev convenience: log instead of throwing so the form still succeeds end-to-end.
     console.warn(
-      "[Lux Spa] EmailJS not configured — skipping email send. Payload:",
-      { service: service.name, ...data },
+      "[Niraante Wellness] EmailJS not configured — skipping email send. Payload:",
+      { service: service.name, durationMin: option.durationMin, priceInr: option.priceInr, ...data },
     );
     return;
   }
@@ -27,8 +28,8 @@ export async function sendBookingEmail(
     to_business: env.business.name,
     business_email: env.business.email,
     service_name: service.name,
-    service_duration: formatDuration(service.durationMin),
-    service_price: formatPriceWithCurrency(service.priceInr),
+    service_duration: formatDuration(option.durationMin),
+    service_price: formatPriceWithCurrency(option.priceInr),
     booking_date: data.date,
     booking_time: data.time,
     customer_name: data.name,

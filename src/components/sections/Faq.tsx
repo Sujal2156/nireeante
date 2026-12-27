@@ -9,9 +9,9 @@ import { FaqJsonLd } from "@/components/seo/JsonLd";
 
 export const FAQS = [
   {
-    question: "Where is Lux Spa & Wellness located?",
+    question: "Where is Niraante Wellness located?",
     answer:
-      "We are at 4 Plus Complex, Shop No. 107, Opp. Poojara Telecom, Sardar Nagar Main Road, Astron Chowk, Rajkot, Gujarat. Easy parking available nearby.",
+      "We are located at Radhe Upavan Resort, Jashoda Mehmdabad Highway, Hathijan, Ahmedabad - 382445, Gujarat. Ample parking is available at the resort.",
   },
   {
     question: "Do I need an appointment, or can I walk in?",
@@ -21,7 +21,7 @@ export const FAQS = [
   {
     question: "What are your opening hours?",
     answer:
-      "We are open daily from 11:30 AM to 8:30 PM (Monday through Sunday). Last appointment slot is at 7:30 PM to allow for a full treatment.",
+      "We are open daily from 10:00 AM to 8:30 PM (Monday through Sunday). Last appointment slot is at 7:30 PM to allow for a full treatment.",
   },
   {
     question: "What payment methods do you accept?",
@@ -31,27 +31,27 @@ export const FAQS = [
   {
     question: "Should I arrive early for my appointment?",
     answer:
-      "Yes — please arrive 10 minutes early so you can change, fill out a short intake form, and start your treatment fully relaxed.",
+      "Yes — please arrive 25 minutes prior to your treatment so you can relax in our waiting lounge with warm herbal tea and soothing music before starting your session.",
   },
   {
     question: "Are your therapists certified?",
     answer:
-      "Every Lux Spa therapist is professionally trained and certified in massage and therapy techniques, including Swedish, deep tissue, Russian, and percussive therapy. Our North-East therapists undergo regular skills refreshers.",
+      "Every Niraante Wellness therapist is professionally trained and certified across Spa Therapy, Ayurvedic Advance Therapies, Facials, and Express rituals, with regular skills refreshers. We offer strictly professional therapeutic services.",
   },
   {
-    question: "Can I book a treatment as a gift?",
+    question: "Do you offer Gift Certificates or Packages?",
     answer:
-      "Absolutely. Contact us via WhatsApp and we'll prepare a beautifully presented gift card for any treatment or value.",
+      "Yes. Gift certificates are ideal for special occasions, Mother's Day, corporate rewards, or saying thank you. Please note that treatment packages and memberships are non-refundable, non-transferable, and non-extendable.",
   },
   {
     question: "How do I reschedule or cancel my appointment?",
     answer:
-      "Please message us on WhatsApp at +91 83471 25596 at least 2 hours before your scheduled time. We'll gladly move your booking to another slot — no fee, just let us know early so another guest can take the spot.",
+      "A 4-hour cancellation or rescheduling notice is required for all services — please message us on WhatsApp at +91 92271 23366. Cancellations under 4 hours incur a 50% fee, and no-shows are charged in full.",
   },
   {
-    question: "What should I wear for a dry massage?",
+    question: "What should I know about spa etiquette & health?",
     answer:
-      "For dry massage, we recommend comfortable, loose clothing or we provide a light towel/draping. The treatment is performed without oils, so you can return to your day feeling fresh.",
+      "Please switch off mobile phones, speak softly, and leave valuables at home (jewelry boxes are provided, though we cannot accept liability for personal articles). Consult a doctor before booking if you have skin allergies or medical conditions, and avoid heavy meals, smoking, or alcohol around your visit.",
   },
 ];
 

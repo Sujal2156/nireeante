@@ -1,26 +1,20 @@
 <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-  <rect width="64" height="64" fill="#2E3D33" rx="8" />
-  <g transform="translate(32, 35)">
-    {/* 5 sunburst rays fanning above the X */}
-    <g fill="#E8C9C3" opacity="0.95">
-      <path d="M-11 6 L-7 -10 L-3 6 Z" />
-      <path d="M-7 4 L-3 -12 L1 4 Z" />
-      <path d="M-3 3 L1 -13 L5 3 Z" />
-      <path d="M1 4 L5 -12 L9 4 Z" />
-      <path d="M5 6 L9 -10 L13 6 Z" />
-    </g>
-    {/* LUX wordmark */}
-    <text
-      x="-22"
-      y="16"
-      fontFamily="Georgia, 'Cormorant Garamond', serif"
-      fontSize="22"
-      fontWeight="700"
-      letterSpacing="0.02em"
-      fill="#F5EFE7"
-      opacity="0.95"
-    >
-      LUX
-    </text>
+  <rect width="64" height="64" fill="#2E3D33" rx="10" />
+  <g fill="#E8C9C3" opacity="0.95">
+    <path d="M32 10 C34.5 14.5 34.5 19.5 32 23 C29.5 19.5 29.5 14.5 32 10 Z" />
+    <path d="M23 14 C27 16 29.5 19.5 30 23 C26 21.5 23.5 18 23 14 Z" />
+    <path d="M41 14 C40.5 18 38 21.5 34 23 C34.5 19.5 37 16 41 14 Z" />
   </g>
+  <text
+    x="32"
+    y="50"
+    text-anchor="middle"
+    font-family="Georgia, 'Cormorant Garamond', serif"
+    font-size="28"
+    font-weight="700"
+    fill="#F5EFE7"
+    opacity="0.95"
+  >
+    N
+  </text>
 </svg>

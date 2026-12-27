@@ -13,10 +13,11 @@ const phoneSchema = z
   .string()
   .trim()
   .transform(normalizePhone)
-  .pipe(z.string().regex(phoneRegex, "Enter a valid 10-digit Indian mobile number — e.g. 8347125596 or +91 83471 25596."));
+  .pipe(z.string().regex(phoneRegex, "Enter a valid 10-digit Indian mobile number — e.g. 9227123366 or +91 92271 23366."));
 
 export const bookingSchema = z.object({
   serviceSlug: z.string().min(1, "Please choose a service."),
+  durationMin: z.number().int().positive().optional(),
   date: z
     .string()
     .min(1, "Please select a date.")

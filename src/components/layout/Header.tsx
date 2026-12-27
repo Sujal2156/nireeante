@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/cn";
-import { LogoWordmark } from "./LogoMark";
+import { BrandHomeLink } from "./LogoMark";
 import { Button } from "@/components/ui/Button";
 
 const NAV = [
@@ -19,7 +19,8 @@ const NAV = [
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const open = openForPath === pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -27,10 +28,6 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -50,9 +47,11 @@ export function Header() {
         )}
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 flex items-center justify-between">
-          <Link href="/" aria-label="LUX — Lux Spa & Wellness Home" className="z-10" prefetch={false}>
-            <LogoWordmark tone="blush" />
-          </Link>
+          <BrandHomeLink
+            tone="blush"
+            className="z-10"
+            onNavigate={() => setOpenForPath(null)}
+          />
 
           <nav className="hidden md:flex items-center gap-8">
             {NAV.map((item) => {
@@ -90,7 +89,9 @@ export function Header() {
 
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() =>
+              setOpenForPath((curr) => (curr === pathname ? null : pathname))
+            }
             className="md:hidden text-cream p-2 -mr-2 z-10"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}

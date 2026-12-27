@@ -7,16 +7,16 @@ import { Button } from "@/components/ui/Button";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "About Lux Spa & Wellness",
+  title: "About Niraante Wellness",
   description:
-    "Meet Lux Spa & Wellness — a luxury wellness sanctuary in Astron Chowk, Rajkot, Gujarat, offering professional North-East therapists and signature treatments. Appointment required.",
+    "Meet Niraante Wellness — Ahmedabad’s luxurious wellness and spa center at Radhe Upavan Resort, Hathijan, offering restorative massages and body treatments. Appointment required.",
   alternates: { canonical: "/about" },
 };
 
 const VALUES = [
   {
-    title: "Professional North-East Therapists",
-    body: "Internationally trained therapists, evidence-led techniques, and a no-rush approach to every treatment.",
+    title: "Certified Spa Therapists",
+    body: "Trained therapists, restorative techniques, and an unhurried approach to every treatment.",
   },
   {
     title: "Hygiene Without Compromise",
@@ -34,12 +34,12 @@ export default function AboutPage() {
       <section className="relative pt-32 sm:pt-40 pb-20 bg-forest text-cream overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="https://images.unsplash.com/photo-1591343395082-e120087004b4?auto=format&fit=crop&w=1800&q=80"
+            src="/images/hero-spa.jpg"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-25"
+            className="object-cover opacity-30"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-forest-dark to-forest" />
         </div>
@@ -59,8 +59,8 @@ export default function AboutPage() {
             <ScrollReveal>
               <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-xl">
                 <Image
-                  src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1400&q=80"
-                  alt="Natural botanical spa creams and body scrub essentials at Lux Spa & Wellness"
+                  src="/images/about-sanctuary.jpg"
+                  alt="Serene luxury treatment suite at Niraante Wellness"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -69,20 +69,20 @@ export default function AboutPage() {
             </ScrollReveal>
             <ScrollReveal delay={0.1}>
               <h2 className="font-display text-4xl sm:text-5xl text-forest-dark text-balance">
-                Born in Rajkot. Built for everyone who needs to breathe.
+                A peaceful escape in Ahmedabad. Built for deep rest.
               </h2>
               <p className="mt-6 text-ink-muted leading-relaxed text-pretty">
-                Lux Spa &amp; Wellness opened at Astron Chowk because we wanted somewhere our
-                own friends, neighbours, and family could afford to come back to —
-                not just a place for tourists or hotel guests. A space where the
-                tea is warm, the linens are crisp, the music is right, and the
-                therapists actually listen.
+                Step into Niraante Wellness, Ahmedabad&apos;s luxurious wellness and
+                spa center at Radhe Upavan Resort, Hathijan — where peace and
+                comfort welcome you the moment you enter. A serene space where
+                the tea is warm, the linens are crisp, the music is calm, and
+                the therapists truly listen.
               </p>
               <p className="mt-4 text-ink-muted leading-relaxed text-pretty">
-                Every member of our Professional North-East team is trained in international techniques and
-                continues monthly skills refreshers. We blend Gujarati hospitality
-                with treatments you&apos;d find in Bangkok, Sweden, or Moscow —
-                without ever forgetting where we are.
+                Every member of our team is trained in restorative bodywork and
+                continues regular skills refreshers — blending warm Gujarati
+                hospitality with signature spa rituals so you can relax, refresh,
+                and rejuvenate.
               </p>
               <div className="mt-8">
                 <Button href="/book" variant="primary">

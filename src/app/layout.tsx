@@ -3,6 +3,8 @@ import { Cormorant_Garamond, Dancing_Script, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { FloatingConcierge } from "@/components/layout/FloatingConcierge";
 import { Toaster } from "sonner";
 import { LocalBusinessJsonLd } from "@/components/seo/JsonLd";
 import { env } from "@/lib/env";
@@ -36,25 +38,26 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: {
-    default: `${env.business.name} — Luxury Spa & Wellness in Astron Chowk, Rajkot`,
+    default: `${env.business.name} — Luxury Spa & Wellness in Hathijan, Ahmedabad`,
     template: `%s · ${env.business.name}`,
   },
   description:
-    "Lux Spa & Wellness is a luxury wellness sanctuary in Astron Chowk, Rajkot — offering signature massages, therapies, and body treatments by professional North-East therapists. Appointment required.",
+    "Experience true luxury and wellness at Niraante Wellness, Ahmedabad’s serene wellness and spa center at Radhe Upavan Resort, Hathijan. Signature massages, therapies, and body treatments by appointment.",
   keywords: [
-    "spa Rajkot",
-    "spa Astron Chowk",
-    "massage Rajkot",
-    "deep tissue massage Rajkot",
-    "aroma oil massage Rajkot",
-    "dry massage Rajkot",
-    "russian massage Rajkot",
-    "massage gun therapy Rajkot",
-    "cream scrub gel therapy Rajkot",
-    "Lux Spa & Wellness",
-    "wellness Rajkot",
+    "Niraante Wellness",
+    "Niraante Wellness Ahmedabad",
+    "spa Ahmedabad",
+    "luxury spa Hathijan Ahmedabad",
+    "Radhe Upavan Resort spa",
+    "swedish massage Ahmedabad",
+    "balinese therapy Ahmedabad",
+    "indian abhyanga Ahmedabad",
+    "potli massage Ahmedabad",
+    "hot stone therapy Ahmedabad",
+    "thai heal massage Ahmedabad",
+    "couple spa package Ahmedabad",
+    "wellness center Ahmedabad",
     "spa Gujarat",
-    "professional therapists Rajkot",
   ],
   alternates: env.hasPublicSiteUrl ? { canonical: "/" } : undefined,
   openGraph: {
@@ -62,12 +65,12 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: env.hasPublicSiteUrl ? env.siteUrl : undefined,
     siteName: env.business.name,
-    title: `${env.business.name} — Luxury Spa & Wellness in Astron Chowk, Rajkot`,
+    title: `${env.business.name} — Luxury Spa & Wellness in Hathijan, Ahmedabad`,
     description:
-      "Signature massages, therapies, and body treatments by professional North-East therapists in Astron Chowk, Rajkot. Appointment required.",
+      "Step into Niraante Wellness, Ahmedabad’s luxurious wellness and spa center at Radhe Upavan Resort, Hathijan. Relax. Refresh. Rejuvenate.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+        url: "https://images.pexels.com/photos/1926811/pexels-photo-1926811.jpeg?auto=compress&cs=tinysrgb&w=1600",
         width: 1200,
         height: 630,
         alt: env.business.name,
@@ -77,11 +80,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${env.business.name} — Luxury Spa & Wellness in Astron Chowk, Rajkot`,
+    title: `${env.business.name} — Luxury Spa & Wellness in Hathijan, Ahmedabad`,
     description:
-      "Signature massages, therapies, and body treatments by professional North-East therapists in Astron Chowk, Rajkot. Appointment required.",
+      "Step into Niraante Wellness, Ahmedabad’s luxurious wellness and spa center at Radhe Upavan Resort, Hathijan. Relax. Refresh. Rejuvenate.",
     images: [
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+      "https://images.pexels.com/photos/1926811/pexels-photo-1926811.jpeg?auto=compress&cs=tinysrgb&w=1600",
     ],
   },
   robots: { index: true, follow: true },
@@ -100,20 +103,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${cormorant.variable} ${dancing.variable}`}
     >
-      <body className="min-h-screen flex flex-col antialiased">
+      <body className="relative min-h-screen flex flex-col antialiased">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-forest focus:text-cream focus:px-4 focus:py-2 focus:rounded"
         >
           Skip to content
         </a>
+        <ScrollProgress />
         <Header />
-        <main id="main" className="flex-1">
+        <main id="main" className="relative flex-1">
           {children}
         </main>
         <Footer />
+        <FloatingConcierge />
         <Toaster
           position="top-center"
           richColors

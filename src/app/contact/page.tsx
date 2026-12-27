@@ -17,7 +17,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Visit & Contact",
   description:
-    "Find Lux Spa & Wellness at 4 Plus Complex, Shop No. 107, Opp. Poojara Telecom, Sardar Nagar Main Road, Astron Chowk, Rajkot, Gujarat. Call, WhatsApp, or drop us a line — we'd love to welcome you. Appointment required.",
+    "Find Niraante Wellness at Radhe Upavan Resort, Jashoda Mehmdabad Highway, Hathijan, Ahmedabad - 382445, Gujarat. Call, WhatsApp, or visit us by appointment.",
   alternates: { canonical: "/contact" },
 };
 
@@ -49,7 +49,7 @@ export default function ContactPage() {
                   {env.business.address}
                   <div className="mt-3">
                     <Button
-                      href={`https://www.google.com/maps?q=${mapsQuery}`}
+                      href={env.business.mapUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       variant="outline"
@@ -105,7 +105,7 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="hover:text-sage transition"
                     >
-                      @luxspawellness
+                      @niraante_ahmedabad
                     </a>
                   </ContactRow>
                 )}
@@ -115,7 +115,7 @@ export default function ContactPage() {
             <ScrollReveal delay={0.1}>
               <div className="overflow-hidden rounded-3xl shadow-xl aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-full min-h-[400px]">
                 <iframe
-                  title="Lux Spa & Wellness location"
+                  title="Niraante Wellness location"
                   src={`https://www.google.com/maps?q=${mapsQuery}&z=15&output=embed`}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

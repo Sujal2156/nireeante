@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { SERVICES, CATEGORY_LABEL, type ServiceCategory } from "@/data/services";
-import { formatDuration, formatPriceWithCurrency } from "@/lib/format";
+import {
+  SERVICES,
+  CATEGORY_LABEL,
+  CATEGORY_ORDER,
+  formatServiceDurations,
+  formatServicePriceRange,
+} from "@/data/services";
 import { env } from "@/lib/env";
-
-const ORDER: ServiceCategory[] = ["massage", "therapy"];
 
 export function PriceList() {
   return (
@@ -14,7 +17,7 @@ export function PriceList() {
       </p>
 
       <div className="grid gap-12 md:grid-cols-2">
-        {ORDER.map((cat) => {
+        {CATEGORY_ORDER.map((cat) => {
           const items = SERVICES.filter((s) => s.category === cat);
           if (items.length === 0) return null;
           return (
@@ -33,10 +36,10 @@ export function PriceList() {
                         {s.name}
                       </span>
                       <span className="text-cream/50 text-xs whitespace-nowrap">
-                        {formatDuration(s.durationMin)}
+                        {formatServiceDurations(s)}
                       </span>
                       <span className="font-semibold text-cream tabular-nums whitespace-nowrap">
-                        {formatPriceWithCurrency(s.priceInr)}
+                        {formatServicePriceRange(s)}
                       </span>
                     </Link>
                   </li>

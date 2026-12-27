@@ -1,18 +1,19 @@
 import { env } from "./env";
 import { formatPriceWithCurrency, formatDuration } from "./format";
-import type { Service } from "@/data/services";
+import { resolveServiceOption, type Service } from "@/data/services";
 import type { BookingInput } from "./booking";
 
 export function buildWhatsAppUrl(
   service: Service,
   data: BookingInput,
 ): string {
+  const option = resolveServiceOption(service, data.durationMin);
   const lines = [
     `Hello ${env.business.name}, I'd like to book a treatment:`,
     "",
     `• Service: ${service.name}`,
-    `• Duration: ${formatDuration(service.durationMin)}`,
-    `• Price: ${formatPriceWithCurrency(service.priceInr)}`,
+    `• Duration: ${formatDuration(option.durationMin)}`,
+    `• Price: ${formatPriceWithCurrency(option.priceInr)}`,
     `• Date: ${data.date}`,
     `• Time: ${data.time}`,
     "",

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Quote, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -9,44 +9,61 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const TESTIMONIALS = [
   {
     name: "Priya M.",
-    role: "Software Engineer, Rajkot",
+    role: "Software Engineer, Ahmedabad",
     quote:
-      "The deep tissue massage was exactly what my back needed after months of desk work. The therapist knew precisely where the tension was and worked through it methodically. I walked out feeling two inches taller.",
+      "Sports Therapy was exactly what my back needed after months of desk work. The therapist knew precisely where the tension was and worked through it methodically. I walked out feeling two inches taller.",
     rating: 5,
   },
   {
     name: "Rohit S.",
     role: "Marathon Runner",
     quote:
-      "Russian massage is now a fixed part of my recovery routine. The percussive techniques and vibration work wonders on tight calves and quads. The therapists actually understand athletic bodies.",
+      "Balinese Therapy and Thai Heal are now a fixed part of my recovery routine. The acupressure and assisted stretches work wonders on tight calves and quads. The therapists truly understand athletic bodies.",
     rating: 5,
   },
   {
     name: "Anjali D.",
     role: "Homemaker",
     quote:
-      "Booked the Aroma Oil Massage for my birthday — lavender blend, warm towels, the works. It was the most relaxed I've felt in years. The cream-scrub-gel therapy is next on my list.",
+      "Booked the Aroma Therapy and Niraante Glow Facial for my birthday — warm herbal tea, serene ambiance, the works. It was the most relaxed I've felt in years. The Exotic Whitening Scrub is next on my list.",
     rating: 5,
   },
   {
     name: "Karan P.",
-    role: "Business Owner, Visiting from Ahmedabad",
+    role: "Business Owner, Ahmedabad",
     quote:
-      "Stopped in for the massage gun therapy between meetings. 45 minutes and my shoulders felt brand new. Professional, efficient, and the North-East therapists are incredibly skilled. Will return on my next trip.",
+      "Stopped in for the Oriental Back Massage between meetings. 30 minutes and my shoulders felt brand new. Professional, peaceful, and the therapists are incredibly skilled. Will return on my next visit.",
     rating: 5,
   },
 ];
 
 export function Testimonials() {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduced = useReducedMotion();
+
   const next = () => setIndex((i) => (i + 1) % TESTIMONIALS.length);
   const prev = () =>
     setIndex((i) => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
 
+  useEffect(() => {
+    if (paused || reduced) return;
+    const id = window.setInterval(() => {
+      setIndex((i) => (i + 1) % TESTIMONIALS.length);
+    }, 6500);
+    return () => window.clearInterval(id);
+  }, [paused, reduced]);
+
   const t = TESTIMONIALS[index];
 
   return (
-    <section className="bg-cream py-24 sm:py-32">
+    <section
+      className="bg-cream py-24 sm:py-32"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       <Container size="narrow">
         <SectionHeading
           eyebrow="Kind words"

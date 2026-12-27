@@ -7,33 +7,33 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const PHOTOS = [
   {
-    src: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
-    alt: "Treatment room with candles",
+    src: "/images/hero-spa.jpg",
+    alt: "Candle-lit spa sanctuary and floating lotus water bowl",
     span: "row-span-2",
   },
   {
-    src: "https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=1000&q=80",
-    alt: "Aromatic oils and herbs",
+    src: "/images/services/ayurveda-potli.jpg",
+    alt: "Warm Ayurvedic potli poultices and botanical oils",
     span: "",
   },
   {
-    src: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1000&q=80",
-    alt: "Facial treatment in progress",
+    src: "/images/services/facial.jpg",
+    alt: "Botanical facial treatment in calm lighting",
     span: "",
   },
   {
-    src: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=80",
-    alt: "Body scrub texture detail",
+    src: "/images/about-sanctuary.jpg",
+    alt: "Serene private spa suite with crisp linens",
     span: "row-span-2",
   },
   {
     src: "https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1000&q=80",
-    alt: "Hot stone massage detail",
+    alt: "Hot stone massage therapy detail",
     span: "",
   },
   {
-    src: "https://images.unsplash.com/photo-1591343395082-e120087004b4?auto=format&fit=crop&w=1000&q=80",
-    alt: "Therapist preparing oils",
+    src: "/images/services/scrub-wrap.jpg",
+    alt: "Artisanal sea salt scrubs and botanical wraps",
     span: "",
   },
 ];
@@ -43,7 +43,7 @@ export function Gallery() {
     <section className="bg-cream-warm py-24 sm:py-32">
       <Container size="wide">
         <SectionHeading
-          eyebrow="Inside Lux Spa"
+          eyebrow="Inside Niraante Wellness"
           title={
             <>
               A space designed to <span className="font-script text-gold-dark">slow you down</span>.
@@ -56,10 +56,10 @@ export function Gallery() {
           {PHOTOS.map((p, i) => (
             <motion.div
               key={p.src}
-              initial={{ opacity: 0, scale: 0.96 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 16, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-20px" }}
+              transition={{ duration: 0.5, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
               className={`group relative overflow-hidden rounded-2xl shadow-md ${p.span}`}
             >
               <Image

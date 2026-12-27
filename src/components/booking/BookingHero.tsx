@@ -16,7 +16,7 @@ export function BookingHero() {
       <motion.div
         initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 1.12 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.8, ease: EASE }}
+        transition={{ duration: 0.6, ease: EASE }}
         className="absolute inset-0"
       >
         <Image
@@ -32,27 +32,15 @@ export function BookingHero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.7 }}
+        transition={{ duration: 0.4 }}
         className="absolute inset-0 bg-gradient-to-b from-forest-dark/85 via-forest-dark/70 to-forest"
       />
-
-      {/* Blush curtain wipe */}
-      {!reduced && (
-        <motion.div
-          initial={{ scaleY: 1 }}
-          animate={{ scaleY: 0 }}
-          transition={{ duration: 0.85, delay: 0.05, ease: [0.76, 0, 0.24, 1] }}
-          style={{ transformOrigin: "top" }}
-          className="absolute inset-0 bg-blush pointer-events-none"
-          aria-hidden
-        />
-      )}
 
       <Container className="relative text-center">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.9, ease: EASE }}
+          transition={{ duration: 0.4, delay: 0.05, ease: EASE }}
           className="text-xs uppercase tracking-[0.35em] text-blush"
         >
           Reserve your time
@@ -60,22 +48,22 @@ export function BookingHero() {
 
         <WordReveal
           as="h1"
-          delay={1.05}
-          stagger={0.085}
-          duration={0.9}
+          delay={0.1}
+          stagger={0.05}
+          duration={0.5}
           segments={[
             { text: "Book" },
             { text: "your" },
-            { text: "Lux", className: "font-script text-blush" },
+            { text: "Niraante", className: "font-script text-blush" },
             { text: "ritual." },
           ]}
           className="mt-3 font-display text-5xl sm:text-6xl font-medium text-balance"
         />
 
         <motion.p
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.55, ease: EASE }}
+          transition={{ duration: 0.4, delay: 0.2, ease: EASE }}
           className="mt-5 max-w-xl mx-auto text-cream/80 text-pretty"
         >
           Pick a treatment and a time — we&apos;ll confirm by WhatsApp

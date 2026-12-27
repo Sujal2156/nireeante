@@ -16,7 +16,16 @@ import {
   User,
   AlertCircle,
 } from "lucide-react";
-import { SERVICES, getServiceBySlug } from "@/data/services";
+import {
+  SERVICES,
+  CATEGORY_LABEL,
+  CATEGORY_ORDER,
+  formatServiceDurations,
+  formatServicePriceRange,
+  getServiceBySlug,
+  getServiceVariants,
+  resolveServiceOption,
+} from "@/data/services";
 import { bookingSchema, type BookingInput } from "@/lib/booking";
 import { z } from "zod";
 import { sendBookingEmail } from "@/lib/emailjs";
@@ -35,7 +44,7 @@ const DEFAULT_CHANNEL: BookingInput["channel"] = env.notify.whatsappEnabled
   : "email";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const FORM_START = 1.7; // seconds — kicks in after BookingHero settles
+const FORM_START = 0.15; // seconds — immediate form reveal
 
 const itemVariants: Variants = {
   hidden: { opacity: 0, y: 26 },
@@ -46,6 +55,14 @@ export function BookingForm() {
   const router = useRouter();
   const search = useSearchParams();
   const preselectedSlug = search.get("service") ?? "";
+  const preselectedDuration = Number(search.get("duration"));
+  const initialService = getServiceBySlug(preselectedSlug);
+  const initialDuration = initialService
+    ? resolveServiceOption(
+        initialService,
+        Number.isFinite(preselectedDuration) ? preselectedDuration : undefined,
+      ).durationMin
+    : undefined;
 
   const [submitted, setSubmitted] = useState(false);
 
@@ -63,6 +80,7 @@ export function BookingForm() {
     resolver: zodResolver(bookingSchema),
     defaultValues: {
       serviceSlug: preselectedSlug,
+      durationMin: initialDuration,
       date: "",
       time: "",
       name: "",
@@ -90,11 +108,16 @@ export function BookingForm() {
   }, []);
 
   const selectedSlug = watch("serviceSlug");
+  const selectedDurationMin = watch("durationMin");
   const selectedDate = watch("date");
   const selectedTime = watch("time");
   const selectedService = useMemo(
     () => getServiceBySlug(selectedSlug),
     [selectedSlug],
+  );
+  const selectedVariants = useMemo(
+    () => (selectedService ? getServiceVariants(selectedService) : []),
+    [selectedService],
   );
 
   const onSubmit = async (data: z.infer<typeof bookingSchema>) => {
@@ -173,6 +196,7 @@ export function BookingForm() {
               setSubmitted(false);
               reset({
                 serviceSlug: "",
+                durationMin: undefined,
                 date: "",
                 time: "",
                 name: watch("name"),
@@ -193,6 +217,7 @@ export function BookingForm() {
             <a
               href={buildWhatsAppUrl(selectedService, {
                 serviceSlug: watch("serviceSlug"),
+                durationMin: watch("durationMin"),
                 date: watch("date"),
                 time: watch("time"),
                 name: watch("name"),
@@ -246,7 +271,7 @@ export function BookingForm() {
         transition={itemTransition}
         className="lg:sticky lg:top-28 self-start order-2 lg:order-1"
       >
-        <ServicePreview service={selectedService} />
+        <ServicePreview service={selectedService} durationMin={selectedDurationMin} />
       </motion.div>
 
       {/* RIGHT — form */}
@@ -266,26 +291,66 @@ export function BookingForm() {
               control={control}
               name="serviceSlug"
               render={({ field }) => (
-                <select id="serviceSlug" {...field} className={inputBase}>
+                <select
+                  id="serviceSlug"
+                  {...field}
+                  onChange={(e) => {
+                    field.onChange(e);
+                    const nextService = getServiceBySlug(e.target.value);
+                    setValue(
+                      "durationMin",
+                      nextService ? getServiceVariants(nextService)[0].durationMin : undefined,
+                    );
+                  }}
+                  className={inputBase}
+                >
                   <option value="">— Select a service —</option>
-                  {["massage", "therapy"].map((cat) => (
-                    <optgroup
-                      key={cat}
-                      label={cat.charAt(0).toUpperCase() + cat.slice(1)}
-                    >
-                      {SERVICES.filter((s) => s.category === cat).map((s) => (
-                        <option key={s.slug} value={s.slug}>
-                          {s.name} — {formatDuration(s.durationMin)} ·{" "}
-                          {formatPriceWithCurrency(s.priceInr)}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))}
+                  {CATEGORY_ORDER.map((cat) => {
+                    const catServices = SERVICES.filter((s) => s.category === cat);
+                    if (catServices.length === 0) return null;
+                    return (
+                      <optgroup key={cat} label={CATEGORY_LABEL[cat]}>
+                        {catServices.map((s) => (
+                          <option key={s.slug} value={s.slug}>
+                            {s.name} — {formatServiceDurations(s)} ·{" "}
+                            {formatServicePriceRange(s)}
+                          </option>
+                        ))}
+                      </optgroup>
+                    );
+                  })}
                 </select>
               )}
             />
             {errors.serviceSlug && <FieldError>{errors.serviceSlug.message}</FieldError>}
           </div>
+
+          {selectedVariants.length > 1 && (
+            <div>
+              <label className={labelBase}>Duration</label>
+              <div className="grid grid-cols-2 gap-2.5">
+                {selectedVariants.map((v) => {
+                  const active =
+                    (selectedDurationMin ?? selectedVariants[0].durationMin) === v.durationMin;
+                  return (
+                    <button
+                      key={v.durationMin}
+                      type="button"
+                      onClick={() => setValue("durationMin", v.durationMin)}
+                      className={cn(
+                        "rounded-xl border px-3 py-2.5 text-xs font-medium transition",
+                        active
+                          ? "border-forest bg-forest text-cream shadow-sm"
+                          : "border-forest/15 bg-cream text-forest-dark hover:border-forest/40",
+                      )}
+                    >
+                      {formatDuration(v.durationMin)} — {formatPriceWithCurrency(v.priceInr)}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </motion.fieldset>
 
         {/* Step 2 — date + time */}
@@ -361,7 +426,7 @@ export function BookingForm() {
                 autoComplete="tel"
                 inputMode="tel"
                 className={inputBase}
-                placeholder="8347125596"
+                placeholder="9227123366"
                 {...register("phone")}
               />
               {errors.phone && <FieldError>{errors.phone.message}</FieldError>}

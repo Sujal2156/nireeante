@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Instagram, Phone, Mail, MapPin, Clock } from "lucide-react";
-import { LogoWordmark } from "./LogoMark";
+import { BrandHomeLink } from "./LogoMark";
 import { env } from "@/lib/env";
 
 export function Footer() {
@@ -13,11 +13,11 @@ export function Footer() {
       <div className="luxe-divider opacity-50" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 grid gap-12 md:grid-cols-4">
         <div className="md:col-span-2">
-          <LogoWordmark tone="blush" />
+          <BrandHomeLink tone="blush" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-cream/70">
-            A luxury wellness sanctuary in the heart of Astron Chowk, Rajkot —
-            where professional North-East therapists deliver personalised care
-            in a calm, beautifully crafted retreat.
+            Ahmedabad&apos;s luxury wellness and spa center at Radhe Upavan Resort,
+            Hathijan — where peace, comfort, and personalised care welcome you
+            the moment you enter.
           </p>
           <div className="mt-6 flex items-center gap-4">
             {showInstagram && (
@@ -56,7 +56,7 @@ export function Footer() {
           <ul className="space-y-3 text-sm">
             <li><Link href="/services" prefetch={false} className="hover:text-blush transition">Services &amp; Pricing</Link></li>
             <li><Link href="/book" prefetch={false} className="hover:text-blush transition">Book an Appointment</Link></li>
-            <li><Link href="/about" prefetch={false} className="hover:text-blush transition">About Lux Spa</Link></li>
+            <li><Link href="/about" prefetch={false} className="hover:text-blush transition">About Niraante Wellness</Link></li>
             <li><Link href="/contact" prefetch={false} className="hover:text-blush transition">Visit Us</Link></li>
             <li><Link href="/privacy" prefetch={false} className="hover:text-blush transition">Privacy Policy</Link></li>
           </ul>
@@ -87,7 +87,7 @@ export function Footer() {
       <div className="border-t border-cream/10">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/50">
           <p>© {year} {env.business.name}. All rights reserved.</p>
-          <p className="font-script text-base text-blush/80">Luxury · Comfort · Rejuvenation</p>
+          <p className="font-script text-base text-blush/80">Relax · Refresh · Rejuvenate</p>
         </div>
       </div>
     </footer>

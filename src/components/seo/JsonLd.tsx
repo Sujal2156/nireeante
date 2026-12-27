@@ -1,6 +1,5 @@
 import { env } from "@/lib/env";
-import type { Service } from "@/data/services";
-import { CATEGORY_LABEL } from "@/data/services";
+import { CATEGORY_LABEL, getServiceVariants, type Service } from "@/data/services";
 
 function parseHours(range: string): { opens: string; closes: string } | null {
   const [opens, closes] = range.split("-");
@@ -28,18 +27,19 @@ export function LocalBusinessJsonLd() {
     "@id": `${env.siteUrl}#business`,
     name: env.business.name,
     description:
-      "Luxury day spa offering massages, therapies, and body treatments by professional North-East therapists in Astron Chowk, Rajkot, Gujarat.",
+      "Luxury wellness and spa center at Radhe Upavan Resort, Hathijan, Ahmedabad, Gujarat — offering signature massages, therapies, and body treatments.",
     url: env.siteUrl,
     telephone: env.business.phone,
     email: env.business.email,
-    image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
-    priceRange: "₹999–₹1,499",
+    image: "https://images.pexels.com/photos/1926811/pexels-photo-1926811.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    priceRange: "₹1,600–₹12,000",
     address: {
       "@type": "PostalAddress",
       streetAddress:
-        "4 Plus Complex, Shop No. 107, Opp. Poojara Telecom, Sardar Nagar Main Road, Astron Chowk",
-      addressLocality: "Rajkot",
+        "Radhe Upavan Resort, Jashoda Mehmdabad Highway, Hathijan",
+      addressLocality: "Ahmedabad",
       addressRegion: "Gujarat",
+      postalCode: "382445",
       addressCountry: "IN",
     },
     geo: {
@@ -80,6 +80,28 @@ export function LocalBusinessJsonLd() {
 }
 
 export function ServiceJsonLd({ service }: { service: Service }) {
+  const variants = getServiceVariants(service);
+  const lowPrice = Math.min(...variants.map((v) => v.priceInr));
+  const highPrice = Math.max(...variants.map((v) => v.priceInr));
+  const offers =
+    variants.length > 1
+      ? {
+          "@type": "AggregateOffer",
+          lowPrice,
+          highPrice,
+          offerCount: variants.length,
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          url: `${env.siteUrl}/services/${service.slug}`,
+        }
+      : {
+          "@type": "Offer",
+          price: service.priceInr,
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          url: `${env.siteUrl}/services/${service.slug}`,
+        };
+
   const data = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -88,14 +110,8 @@ export function ServiceJsonLd({ service }: { service: Service }) {
     image: service.image,
     category: CATEGORY_LABEL[service.category],
     provider: { "@id": `${env.siteUrl}#business` },
-    areaServed: { "@type": "City", name: "Rajkot" },
-    offers: {
-      "@type": "Offer",
-      price: service.priceInr,
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-      url: `${env.siteUrl}/services/${service.slug}`,
-    },
+    areaServed: { "@type": "City", name: "Ahmedabad" },
+    offers,
   };
   return jsonLd(data);
 }

@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { env } from "@/lib/env";
 
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy · Lux Spa & Wellness",
+  title: "Privacy Policy · Niraante Wellness",
   description:
-    "How Lux Spa & Wellness handles your information — no tracking cookies, no payment storage, no third-party ad pixels. Booking details stored locally for convenience only.",
+    "How Niraante Wellness handles your information — no tracking cookies, no payment storage, no third-party ad pixels. Booking details stored locally for convenience only.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -33,7 +32,7 @@ export default function PrivacyPage() {
             <div>
               <h2 className="font-display text-2xl text-forest-dark">1. Data we do not collect</h2>
               <p className="mt-3 text-pretty">
-                Lux Spa & Wellness does not use tracking cookies, analytics pixels, or third-party
+                Niraante Wellness does not use tracking cookies, analytics pixels, or third-party
                 advertising scripts. We do not collect or store payment card details on this website.
               </p>
             </div>
@@ -42,8 +41,8 @@ export default function PrivacyPage() {
               <h2 className="font-display text-2xl text-forest-dark">2. Booking form convenience storage</h2>
               <p className="mt-3 text-pretty">
                 When you use the booking form, your name, phone number, email, and preferred contact
-                channel are saved <strong>only in your browser's localStorage</strong> under the
-                <code className="bg-forest/10 px-1.5 rounded font-mono text-xs">lux-spa:customer</code>
+                channel are saved <strong>only in your browser&apos;s localStorage</strong> under the
+                <code className="bg-forest/10 px-1.5 rounded font-mono text-xs">niraante:customer</code>
                 key. This is purely for auto-fill convenience on return visits. No data leaves your
                 device unless you submit the form.
               </p>
@@ -57,7 +56,7 @@ export default function PrivacyPage() {
               <ul className="mt-3 ml-6 list-disc space-y-2 text-pretty">
                 <li>
                   <strong>WhatsApp (default):</strong> Opens a pre-filled chat at
-                  <code className="bg-forest/10 px-1.5 rounded font-mono text-xs">https://wa.me/+918347125596</code>
+                  <code className="bg-forest/10 px-1.5 rounded font-mono text-xs">https://wa.me/{env.business.whatsapp}</code>
                   with your service, date, time, name, phone, and email. We receive it in our WhatsApp
                   Business app on our phone — no third-party server.
                 </li>
@@ -85,7 +84,7 @@ export default function PrivacyPage() {
               </p>
               <ul className="mt-3 ml-6 list-disc space-y-1 text-pretty">
                 <li>Email: <a href={`mailto:${env.business.email}`} className="text-forest-dark hover:text-blush underline underline-offset-2">{env.business.email}</a></li>
-                <li>WhatsApp: <a href={`https://wa.me/${env.business.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-forest-dark hover:text-blush underline underline-offset-2">+91 83471 25596</a></li>
+                <li>WhatsApp: <a href={`https://wa.me/${env.business.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-forest-dark hover:text-blush underline underline-offset-2">+91 92271 23366</a></li>
                 <li>In person: {env.business.address}</li>
               </ul>
             </div>

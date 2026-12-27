@@ -24,14 +24,23 @@ export function LocationCta() {
           <SectionHeading
             invert
             eyebrow="Pay us a visit"
-            title={<>Your sanctuary is <span className="font-script text-blush">easy to find</span> at Astron Chowk.</>}
-            subtitle="Step in by appointment, breathe out. We'll have warm tea ready for your arrival."
+            title={<>Your peaceful escape is <span className="font-script text-blush">easy to find</span> in Hathijan.</>}
+            subtitle="Step in by appointment, breathe out. Relax. Refresh. Rejuvenate only at Niraante Wellness."
           />
 
           <div className="mt-12 grid gap-6 sm:grid-cols-3 max-w-3xl mx-auto">
             <div className="rounded-2xl border border-cream/15 bg-cream/5 backdrop-blur p-6">
               <MapPin className="mx-auto text-blush" size={22} />
-              <p className="mt-3 text-sm leading-relaxed">{env.business.address}</p>
+              <p className="mt-3 text-sm leading-relaxed">
+                <a
+                  href={env.business.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-blush transition underline-offset-4 hover:underline"
+                >
+                  {env.business.address}
+                </a>
+              </p>
             </div>
             <div className="rounded-2xl border border-cream/15 bg-cream/5 backdrop-blur p-6">
               <Clock className="mx-auto text-blush" size={22} />

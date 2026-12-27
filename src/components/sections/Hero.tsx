@@ -1,19 +1,39 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.15]);
+
   return (
-    <section className="relative min-h-[100svh] overflow-hidden bg-forest-dark text-cream">
-      {/* Background image with Ken Burns */}
-      <div className="absolute inset-0">
+    <section
+      ref={sectionRef}
+      className="relative min-h-[100svh] overflow-hidden bg-forest-dark text-cream"
+    >
+      {/* Background image with Ken Burns + scroll parallax */}
+      <motion.div
+        style={reduced ? undefined : { y: bgY, scale: bgScale }}
+        className="absolute inset-0 will-change-transform"
+      >
         <div className="ken-burns absolute inset-0">
           <Image
-            src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=75"
-            alt="Calm candle-lit massage room at Lux Spa & Wellness"
+            src="https://images.pexels.com/photos/1926811/pexels-photo-1926811.jpeg?auto=compress&cs=tinysrgb&w=3840"
+            alt="Candle-lit luxury spa sanctuary with fresh frangipani blossoms, warm towels, and basalt stones at Niraante Wellness"
             fill
             priority
             sizes="100vw"
@@ -22,50 +42,55 @@ export function Hero() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-forest-dark/70 via-forest-dark/40 to-forest-dark/95" />
         <div className="absolute inset-0 bg-gradient-to-r from-forest-dark/60 via-transparent to-transparent" />
-      </div>
+      </motion.div>
 
-      {/* Animated overlay wipe on mount - faster */}
+      {/* Subtle fast reveal fade on mount */}
+      {!reduced && (
+        <motion.div
+          initial={{ opacity: 0.45 }}
+          animate={{ opacity: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 bg-forest-dark pointer-events-none"
+        />
+      )}
+
       <motion.div
-        initial={{ x: 0 }}
-        animate={{ x: "120%" }}
-        transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.1 }}
-        className="absolute inset-0 bg-blush pointer-events-none"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 pt-40 pb-24 min-h-[100svh] flex flex-col justify-center">
+        style={reduced ? undefined : { y: contentY, opacity: contentOpacity }}
+        className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 pt-40 pb-24 min-h-[100svh] flex flex-col justify-center"
+      >
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
+          transition={{ delay: 0.05, duration: 0.4 }}
           className="flex items-center gap-3 text-xs uppercase tracking-[0.4em] text-blush"
         >
           <Sparkles size={14} />
-          Luxury · Comfort · Rejuvenation · Astron Chowk, Rajkot
+          Relax · Refresh · Rejuvenate · Hathijan, Ahmedabad
         </motion.p>
 
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 0.12, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="mt-6 max-w-4xl font-display text-5xl sm:text-7xl lg:text-8xl font-medium leading-[1.02] text-balance"
         >
-          Where stillness <span className="font-script text-blush block sm:inline">unfolds</span> into ritual.
+          Experience True <span className="font-script text-blush block sm:inline">Luxury</span> &amp; Wellness.
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.65, duration: 0.5 }}
+          transition={{ delay: 0.2, duration: 0.4 }}
           className="mt-7 max-w-xl text-base sm:text-lg text-cream/85 leading-relaxed text-pretty"
         >
-          Professional North-East therapists · Appointment required ·
-          Signature massages, therapies &amp; body rituals in a quiet, beautifully crafted retreat.
+          Step into Niraante Wellness, Ahmedabad&apos;s luxurious wellness and spa center
+          at Radhe Upavan Resort, where peace and comfort welcome you the moment you enter.
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.85, duration: 0.5 }}
+          transition={{ delay: 0.28, duration: 0.4 }}
           className="mt-10 flex flex-wrap items-center gap-4"
         >
           <Button href="/book" variant="secondary" size="lg">
@@ -80,19 +105,19 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 2.4, duration: 1 }}
+          transition={{ delay: 0.45, duration: 0.5 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         >
           <span className="text-[10px] uppercase tracking-[0.4em] text-cream/60">
             Scroll
           </span>
           <motion.div
-            animate={{ y: [0, 8, 0] }}
+            animate={reduced ? undefined : { y: [0, 8, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             className="h-10 w-px bg-gradient-to-b from-blush to-transparent"
           />
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

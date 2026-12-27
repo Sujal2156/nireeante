@@ -29,25 +29,29 @@ export const env = {
   siteUrl,
   hasPublicSiteUrl: !siteUrl.includes("localhost"),
   business: {
-    name: read("NEXT_PUBLIC_BUSINESS_NAME", "Lux Spa & Wellness"),
+    name: read("NEXT_PUBLIC_BUSINESS_NAME", "Niraante Wellness"),
     address: read(
       "NEXT_PUBLIC_BUSINESS_ADDRESS",
-      "4 Plus Complex, Shop No. 107, Opp. Poojara Telecom, Sardar Nagar Main Road, Astron Chowk, Rajkot, Gujarat, India"
+      "Radhe Upavan Resort, Jashoda Mehmdabad Highway, Hathijan, Ahmedabad - 382445, Gujarat"
     ),
-    lat: readNumber("NEXT_PUBLIC_BUSINESS_LAT", 22.2916),
-    lng: readNumber("NEXT_PUBLIC_BUSINESS_LNG", 70.7932),
-    phone: read("NEXT_PUBLIC_BUSINESS_PHONE", "+918347125596"),
-    email: read("NEXT_PUBLIC_BUSINESS_EMAIL", "hello@luxspawellness.in"),
-    whatsapp: read("NEXT_PUBLIC_BUSINESS_WHATSAPP", "918347125596"),
+    mapUrl: read(
+      "NEXT_PUBLIC_BUSINESS_MAP_URL",
+      "https://maps.app.goo.gl/fdSNM8umPnzdHTBH6"
+    ),
+    lat: readNumber("NEXT_PUBLIC_BUSINESS_LAT", 22.941),
+    lng: readNumber("NEXT_PUBLIC_BUSINESS_LNG", 72.648),
+    phone: read("NEXT_PUBLIC_BUSINESS_PHONE", "+919227123366"),
+    email: read("NEXT_PUBLIC_BUSINESS_EMAIL", "hello@niraantewellness.in"),
+    whatsapp: read("NEXT_PUBLIC_BUSINESS_WHATSAPP", "919227123366"),
     instagram: read(
       "NEXT_PUBLIC_INSTAGRAM_URL",
-      ""
+      "https://www.instagram.com/niraante_ahmedabad/"
     ),
   },
   hours: {
-    weekday: read("NEXT_PUBLIC_HOURS_WEEKDAY", "11:30-20:30"),
-    saturday: read("NEXT_PUBLIC_HOURS_SATURDAY", "11:30-20:30"),
-    sunday: read("NEXT_PUBLIC_HOURS_SUNDAY", "11:30-20:30"),
+    weekday: read("NEXT_PUBLIC_HOURS_WEEKDAY", "10:00-20:30"),
+    saturday: read("NEXT_PUBLIC_HOURS_SATURDAY", "10:00-20:30"),
+    sunday: read("NEXT_PUBLIC_HOURS_SUNDAY", "10:00-20:30"),
   },
   currency: read("NEXT_PUBLIC_CURRENCY", "INR"),
   notify: {

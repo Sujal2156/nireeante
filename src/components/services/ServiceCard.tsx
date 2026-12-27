@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Clock } from "lucide-react";
-import type { Service } from "@/data/services";
-import { formatDuration, formatPriceWithCurrency } from "@/lib/format";
+import { formatServiceDurations, type Service } from "@/data/services";
+import { formatPriceWithCurrency } from "@/lib/format";
 
 export function ServiceCard({
   service,
@@ -36,14 +36,16 @@ export function ServiceCard({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/60 via-transparent to-transparent" />
           <div className="absolute top-4 right-4 rounded-full bg-cream/95 backdrop-blur px-3 py-1.5 text-xs font-semibold text-forest-dark shadow-md">
-            {formatPriceWithCurrency(service.priceInr)}
+            {service.variants && service.variants.length > 1
+              ? `From ${formatPriceWithCurrency(service.priceInr)}`
+              : formatPriceWithCurrency(service.priceInr)}
           </div>
         </div>
 
         <div className="p-6">
           <div className="flex items-center gap-2 text-xs text-ink-muted">
             <Clock size={12} />
-            {formatDuration(service.durationMin)}
+            {formatServiceDurations(service)}
           </div>
           <h3 className="mt-2 font-display text-2xl font-medium text-forest-dark group-hover:text-sage transition-colors">
             {service.name}

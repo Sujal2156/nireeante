@@ -33,7 +33,7 @@ export async function generateMetadata({
     description: service.shortDescription,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: `${service.name} · Lux Spa & Wellness`,
+      title: `${service.name} · Niraante Wellness`,
       description: service.shortDescription,
       images: [{ url: service.image, width: 1600, height: 1200 }],
     },

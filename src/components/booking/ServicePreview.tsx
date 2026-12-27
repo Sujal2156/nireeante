@@ -3,10 +3,17 @@
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Clock, Tag, Check } from "lucide-react";
-import type { Service } from "@/data/services";
+import { resolveServiceOption, type Service } from "@/data/services";
 import { formatDuration, formatPriceWithCurrency } from "@/lib/format";
 
-export function ServicePreview({ service }: { service: Service | undefined }) {
+export function ServicePreview({
+  service,
+  durationMin,
+}: {
+  service: Service | undefined;
+  durationMin?: number;
+}) {
+  const option = service ? resolveServiceOption(service, durationMin) : undefined;
   return (
     <div className="rounded-3xl overflow-hidden bg-forest text-cream shadow-xl">
       <AnimatePresence mode="wait">
@@ -30,11 +37,11 @@ export function ServicePreview({ service }: { service: Service | undefined }) {
               <div className="absolute bottom-4 left-5 right-5 flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-cream/95 text-forest-dark px-3 py-1 text-xs font-semibold">
                   <Clock size={12} />
-                  {formatDuration(service.durationMin)}
+                  {formatDuration(option?.durationMin ?? service.durationMin)}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-blush text-forest-dark px-3 py-1 text-xs font-semibold">
                   <Tag size={12} />
-                  {formatPriceWithCurrency(service.priceInr)}
+                  {formatPriceWithCurrency(option?.priceInr ?? service.priceInr)}
                 </span>
               </div>
             </div>

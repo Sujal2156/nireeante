@@ -1,6 +1,6 @@
-# Bloom Spa
+# Niraante Wellness
 
-Luxury marketing & booking site for **Bloom Spa** — Kibagabaga, Kigali, Rwanda.
+Luxury marketing & booking site for **Niraante Wellness** — Radhe Upavan Resort, Hathijan, Ahmedabad, Gujarat.
 
 Built with Next.js 15 (App Router), Tailwind CSS v4, Framer Motion, and EmailJS.
 
